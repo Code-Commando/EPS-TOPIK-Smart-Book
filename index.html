@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1730">
+    <meta name="description" content="EPS-TOPIK Smart Book Android অ্যাপের সর্বশেষ সংস্করণ ডাউনলোড করুন।">
+    <title>EPS-TOPIK Smart Book — Android ডাউনলোড</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, "Noto Sans Bengali", system-ui, sans-serif; background: #0b1730; color: #f5f7ff; }
+      * { box-sizing: border-box; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0%, #243d70 0, #0b1730 62%); }
+      main { width: min(100%, 560px); padding: clamp(28px, 7vw, 52px); border: 1px solid #ffffff20; border-radius: 28px; background: #111f3be8; box-shadow: 0 28px 90px #0006; }
+      .tag { color: #9db7ff; font-size: .8rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { margin: 14px 0 10px; font-size: clamp(2rem, 8vw, 3.2rem); line-height: 1.1; }
+      p { color: #c4cee2; line-height: 1.7; }
+      .version { margin: 28px 0 18px; padding: 16px 18px; border-radius: 16px; background: #ffffff0b; }
+      .version strong { color: #fff; font-size: 1.2rem; }
+      .version span { display: block; margin-top: 4px; color: #9eacc7; font-size: .9rem; }
+      .button { display: block; padding: 16px 20px; border-radius: 14px; background: #8bb4ff; color: #0b1730; font-weight: 800; text-align: center; text-decoration: none; transition: transform .15s, background .15s; }
+      .button:hover { transform: translateY(-2px); background: #a6c5ff; }
+      .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; }
+      a.secondary { color: #b9ccf5; font-size: .92rem; }
+      #status { min-height: 1.5em; font-size: .9rem; }
+      footer { margin-top: 34px; color: #8593ad; font-size: .82rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tag">Android App</div>
+      <h1>EPS-TOPIK<br>Smart Book</h1>
+      <p>কোরিয়ান ভাষা শেখা ও EPS-TOPIK প্রস্তুতির জন্য Android অ্যাপের সর্বশেষ সংস্করণ ডাউনলোড করুন।</p>
+      <div class="version" aria-live="polite">
+        <strong id="version">সর্বশেষ সংস্করণ খোঁজা হচ্ছে…</strong>
+        <span id="updated">রিলিজের তথ্য লোড হচ্ছে</span>
+      </div>
+      <a class="button" id="download" href="https://github.com/Code-Commando/EPS-TOPIK-Smart-Book/releases/latest">APK ডাউনলোড করুন</a>
+      <div class="links">
+        <a class="secondary" id="checksum" href="https://github.com/Code-Commando/EPS-TOPIK-Smart-Book/releases/latest">SHA-256 চেকসাম</a>
+        <a class="secondary" id="release" href="https://github.com/Code-Commando/EPS-TOPIK-Smart-Book/releases/latest">রিলিজ নোট</a>
+      </div>
+      <p id="status" role="status"></p>
+      <footer>ইনস্টল করতে Android-এ ডাউনলোড করা APK ফাইলটি খুলুন।</footer>
+    </main>
+    <script>
+      fetch('./latest.json', { cache: 'no-store' })
+        .then((response) => {
+          if (!response.ok) throw new Error('release metadata unavailable');
+          return response.json();
+        })
+        .then((release) => {
+          document.getElementById('version').textContent = `সংস্করণ ${release.version}`;
+          document.getElementById('updated').textContent = `রিলিজ ${release.tag}`;
+          document.getElementById('download').href = release.apkUrl;
+          document.getElementById('checksum').href = release.sha256Url;
+          document.getElementById('release').href = release.releaseUrl;
+          document.getElementById('status').textContent = '';
+        })
+        .catch(() => {
+          document.getElementById('version').textContent = 'সর্বশেষ রিলিজ দেখুন';
+          document.getElementById('updated').textContent = 'রিলিজের তথ্য এখন লোড করা যায়নি।';
+          document.getElementById('status').textContent = 'ডাউনলোড বাটন GitHub Releases-এ নিয়ে যাবে।';
+        });
+    </script>
+  </body>
+</html>
